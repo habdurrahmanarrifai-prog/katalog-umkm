@@ -1,0 +1,61 @@
+
+import type { Merchant } from '../types/merchant';
+import { formatMinOrder } from '../utils/merchantFormat';
+import StatusBadge from './StatusBadge';
+
+interface MerchantCardProps {
+    merchant: Merchant;
+}
+
+function MerchantCard({ merchant }: MerchantCardProps) {
+    const tierLabel = {
+        verified: 'Verified',
+        unggulan: 'Unggulan',
+        reguler: 'Reguler',
+    };
+
+    const tierVariant = {
+        verified: 'success',
+        unggulan: 'warning',
+        reguler: 'neutral',
+    } as const;
+
+    return (
+        <article
+            className={`merchant-card ${merchant.is_open ? '' : 'merchant-closed'
+                }`}
+        >
+            <div className="merchant-header">
+                <h3>{merchant.name}</h3>
+
+                <StatusBadge
+                    label={merchant.is_open ? 'Buka' : 'Tutup'}
+                    variant={merchant.is_open ? 'success' : 'danger'}
+                />
+            </div>
+
+            <p className="merchant-city">📍 {merchant.city}</p>
+
+            <div className="merchant-info">
+                <StatusBadge
+                    label={tierLabel[merchant.tier]}
+                    variant={tierVariant[merchant.tier]}
+                />
+
+                <p>⭐ {merchant.rating.toFixed(1)}</p>
+            </div>
+
+            <p className="merchant-order">
+                {formatMinOrder(merchant.min_order)}
+            </p>
+
+            {merchant.promo_text && (
+                <div className="promo-box">
+                    🎉 {merchant.promo_text}
+                </div>
+            )}
+        </article>
+    );
+}
+
+export default MerchantCard;
