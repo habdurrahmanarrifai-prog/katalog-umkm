@@ -1,17 +1,19 @@
-import React, { useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 
-function ContactForm() {
+export default function ContactFormat() {
     const [formData, setFormData] = useState({
         firstName: '',
         lastName: '',
         email: ''
     });
 
-    const handleChange = (e) => {
+
+    const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
+
         setFormData(prevFormData => ({
-            ...prevFormData, // Salin semua properti yang ada
-            [name]: value     // Timpa properti yang berubah
+            ...prevFormData,
+            [name]: value
         }));
     };
 
@@ -56,5 +58,3 @@ function ContactForm() {
         </form>
     );
 }
-
-export default ContactForm;

@@ -1,4 +1,5 @@
 // src/components/ProductList.tsx
+import { useEffect, useState } from "react";
 import type { Product } from '../types/product'
 import ProductCard from './ProductCard'
 
@@ -22,5 +23,6 @@ function ProductList({ products }: ProductListProps) {
         </div>
     )
 }
+
 
 export default ProductList

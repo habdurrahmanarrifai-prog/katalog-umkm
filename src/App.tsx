@@ -1,24 +1,27 @@
-
-import { merchants } from './data/merchants';
-import MerchantList from './components/MerchantList';
+// src/App.tsx
+import MerchantList from "./components/MerchantList";
+import ProductCounter from "./components/ProductCounter";
+import { MERCHANTS } from "./data/merchant";
+import ProductsPage from "./pages/ProductsPage";
 
 function App() {
   return (
-    <main className="app-container">
-      <header className="page-header">
-        <h1>Direktori Mitra UMKM</h1>
-        <p>
-          Temukan berbagai mitra UMKM terbaik
-          di sekitar Anda.
-        </p>
+    <main
+      style={{ maxWidth: "1000px", margin: "0 auto", padding: "24px 16px" }}
+    >
+      <header>
+        <h1>Mini Katalog UMKM</h1>
+        <p>Menampilkan produk pilihan lokal</p>
       </header>
 
-      <MerchantList merchants={merchants} />
+      <ProductsPage />
+
+      <MerchantList merchants={MERCHANTS} />
+
+      <ProductCounter />
     </main>
   );
 }
 
 export default App;
-
-
 
