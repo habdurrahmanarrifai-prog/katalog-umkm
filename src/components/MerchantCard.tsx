@@ -42,7 +42,7 @@ function MerchantCard({ merchant }: MerchantCardProps) {
                     variant={tierVariant[merchant.tier]}
                 />
 
-                <p>⭐ {merchant.rating.toFixed(1)}</p>
+                <p className="merchant-rating">⭐ {merchant.rating.toFixed(1)}</p>
             </div>
 
             <p className="merchant-order">

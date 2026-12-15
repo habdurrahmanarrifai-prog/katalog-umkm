@@ -9,23 +9,35 @@ function ProductCard({ product }: ProductCardProps) {
     const isOutOfStock = product.stock === 0
 
     return (
-        <article className="product-card">
-            <h3>{product.name}</h3>
+        <article
+            className={`product-card ${isOutOfStock ? 'product-card--out-of-stock' : ''}`}
+        >
+            <div className="product-card-header">
+                <h3>{product.name}</h3>
 
-            {/* Tampilkan badge draft HANYA jika status produk bernilai 'draft' */}
-            {product.status === 'draft' && <span className="badge">Draft</span>}
+                {/* Tampilkan badge draft HANYA jika status produk bernilai 'draft' */}
+                {product.status === 'draft' && (
+                    <span className="badge badge-draft">Draft</span>
+                )}
+            </div>
 
-            <p>{product.description}</p>
+            <p className="product-description">{product.description}</p>
 
-            <p>
-                <strong>Rp {product.price.toLocaleString('id-ID')}</strong>
-            </p>
+            <div className="product-meta">
+                <strong className="product-price">
+                    Rp {product.price.toLocaleString('id-ID')}
+                </strong>
 
-            {/* TODO 2: Gunakan ternary operator: jika isOutOfStock bernilai true,
+                {/* TODO 2: Gunakan ternary operator: jika isOutOfStock bernilai true,
           tampilkan teks 'Stok habis', selain itu tampilkan `Stok: ${product.stock}` */}
-            <p>{isOutOfStock ? 'Stok habis' : `Stok: ${product.stock}`}</p>
+                <span
+                    className={`product-stock ${isOutOfStock ? 'stock-empty' : 'stock-available'}`}
+                >
+                    {isOutOfStock ? 'Stok habis' : `Stok: ${product.stock}`}
+                </span>
+            </div>
 
-            <p>
+            <p className="product-merchant">
                 <small>UMKM: {product.merchant_name}</small>
             </p>
         </article>

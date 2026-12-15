@@ -27,6 +27,7 @@ function App() {
   return (
     <main className="app-container">
       <header className="page-header">
+        <span className="page-eyebrow">Katalog UMKM</span>
         <h1>Direktori Mitra UMKM</h1>
         <p>
           Temukan berbagai mitra UMKM terbaik

@@ -135,110 +135,116 @@ function MerchantForm({ onSubmitMerchant }: MerchantFormProps) {
 
     return (
         <section className="merchant-form-section">
-            <h2>Daftarkan Mitra UMKM</h2>
+            <div className="form-card">
+                <h2>Daftarkan Mitra UMKM</h2>
 
-            <form onSubmit={handleSubmit} noValidate>
+                <form onSubmit={handleSubmit} noValidate>
 
-                <div className="form-group">
-                    <label htmlFor="name">Nama Toko</label>
-                    <input
-                        id="name"
-                        name="name"
-                        type="text"
-                        value={formValues.name}
-                        onChange={handleChange}
-                        className={errors.name ? 'input-invalid' : ''}
-                    />
-                    {errors.name && (
-                        <p className="form-error">{errors.name}</p>
-                    )}
-                </div>
-
-                <div className="form-group">
-                    <label htmlFor="city">Kota</label>
-                    <input
-                        id="city"
-                        name="city"
-                        type="text"
-                        value={formValues.city}
-                        onChange={handleChange}
-                        className={errors.city ? 'input-invalid' : ''}
-                    />
-                    {errors.city && (
-                        <p className="form-error">{errors.city}</p>
-                    )}
-                </div>
-
-                <div className="form-group">
-                    <label htmlFor="tier">Kategori Mitra</label>
-                    <select
-                        id="tier"
-                        name="tier"
-                        value={formValues.tier}
-                        onChange={handleChange}
-                    >
-                        <option value="reguler">Reguler</option>
-                        <option value="unggulan">Unggulan</option>
-                        <option value="verified">Verified</option>
-                    </select>
-                </div>
-
-                <div className="form-group">
-                    <label htmlFor="min_order">
-                        Minimal Order (Rp)
-                    </label>
-                    <input
-                        id="min_order"
-                        name="min_order"
-                        type="number"
-                        min="0"
-                        value={formValues.min_order}
-                        onChange={handleChange}
-                        className={
-                            errors.min_order ? 'input-invalid' : ''
-                        }
-                    />
-                    {errors.min_order && (
-                        <p className="form-error">
-                            {errors.min_order}
-                        </p>
-                    )}
-                </div>
-
-                <div className="form-group">
-                    <label htmlFor="promo_text">
-                        Informasi Promo (Opsional)
-                    </label>
-                    <textarea
-                        id="promo_text"
-                        name="promo_text"
-                        value={formValues.promo_text}
-                        onChange={handleChange}
-                    />
-                </div>
-
-                <div className="form-group">
-                    <label htmlFor="agree">
+                    <div className="form-group">
+                        <label htmlFor="name">Nama Toko</label>
                         <input
-                            id="agree"
-                            name="agree"
-                            type="checkbox"
-                            checked={formValues.agree}
+                            id="name"
+                            name="name"
+                            type="text"
+                            placeholder="Contoh: Warung Kopi Nusantara"
+                            value={formValues.name}
+                            onChange={handleChange}
+                            className={errors.name ? 'input-invalid' : ''}
+                        />
+                        {errors.name && (
+                            <p className="form-error">{errors.name}</p>
+                        )}
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="city">Kota</label>
+                        <input
+                            id="city"
+                            name="city"
+                            type="text"
+                            placeholder="Contoh: Bandung"
+                            value={formValues.city}
+                            onChange={handleChange}
+                            className={errors.city ? 'input-invalid' : ''}
+                        />
+                        {errors.city && (
+                            <p className="form-error">{errors.city}</p>
+                        )}
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="tier">Kategori Mitra</label>
+                        <select
+                            id="tier"
+                            name="tier"
+                            value={formValues.tier}
+                            onChange={handleChange}
+                        >
+                            <option value="reguler">Reguler</option>
+                            <option value="unggulan">Unggulan</option>
+                            <option value="verified">Verified</option>
+                        </select>
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="min_order">
+                            Minimal Order (Rp)
+                        </label>
+                        <input
+                            id="min_order"
+                            name="min_order"
+                            type="number"
+                            min="0"
+                            placeholder="Contoh: 25000"
+                            value={formValues.min_order}
+                            onChange={handleChange}
+                            className={
+                                errors.min_order ? 'input-invalid' : ''
+                            }
+                        />
+                        {errors.min_order && (
+                            <p className="form-error">
+                                {errors.min_order}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="form-group">
+                        <label htmlFor="promo_text">
+                            Informasi Promo (Opsional)
+                        </label>
+                        <textarea
+                            id="promo_text"
+                            name="promo_text"
+                            placeholder="Contoh: Gratis ongkir minimal belanja Rp50.000"
+                            value={formValues.promo_text}
                             onChange={handleChange}
                         />
-                        Saya menyetujui syarat kemitraan
-                    </label>
-                    {errors.agree && (
-                        <p className="form-error">
-                            {errors.agree}
-                        </p>
-                    )}
-                </div>
+                    </div>
 
-                <button type="submit">
-                    Daftarkan Mitra
-                </button>
-            </form>
+                    <div className="form-group">
+                        <label htmlFor="agree" className="checkbox-label">
+                            <input
+                                id="agree"
+                                name="agree"
+                                type="checkbox"
+                                checked={formValues.agree}
+                                onChange={handleChange}
+                            />
+                            Saya menyetujui syarat kemitraan
+                        </label>
+                        {errors.agree && (
+                            <p className="form-error">
+                                {errors.agree}
+                            </p>
+                        )}
+                    </div>
+
+                    <button type="submit" className="btn-primary">
+                        Daftarkan Mitra
+                    </button>
+                </form>
+            </div>
 
             <div className="merchant-preview">
                 <h3>Pratinjau Kartu Mitra</h3>

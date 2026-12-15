@@ -1,4 +1,6 @@
+
 import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 
 function ValidationForm() {
     const [email, setEmail] = useState('');
@@ -6,45 +8,54 @@ function ValidationForm() {
     const [emailError, setEmailError] = useState('');
     const [passwordError, setPasswordError] = useState('');
 
-    const validateEmail = (email) => {
+    // Validasi email
+    const validateEmail = (email: string): string => {
         if (!email.includes('@')) {
-            setEmailError('Email harus mengandung karakter "@"');
-        } else {
-            setEmailError('');
+            return 'Email harus mengandung karakter "@"';
         }
+        return '';
     };
 
-    const validatePassword = (password) => {
+    // Validasi password
+    const validatePassword = (password: string): string => {
         if (password.length < 6) {
-            setPasswordError('Password minimal 6 karakter');
-        } else {
-            setPasswordError('');
+            return 'Password minimal 6 karakter';
         }
+        return '';
     };
 
-    const handleEmailChange = (e) => {
+    // Perubahan email
+    const handleEmailChange = (e: ChangeEvent<HTMLInputElement>) => {
         const newEmail = e.target.value;
         setEmail(newEmail);
-        validateEmail(newEmail); // Validasi real-time
+        setEmailError(validateEmail(newEmail));
     };
 
-    const handlePasswordChange = (e) => {
+    // Perubahan password
+    const handlePasswordChange = (e: ChangeEvent<HTMLInputElement>) => {
         const newPassword = e.target.value;
         setPassword(newPassword);
-        validatePassword(newPassword); // Validasi real-time
+        setPasswordError(validatePassword(newPassword));
     };
 
-    const handleSubmit = (e) => {
+    // Submit formulir
+    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        // Validasi akhir sebelum submit
-        validateEmail(email);
-        validatePassword(password);
+        const emailMessage = validateEmail(email);
+        const passwordMessage = validatePassword(password);
 
-        if (!emailError && !passwordError && email && password) {
+        setEmailError(emailMessage);
+        setPasswordError(passwordMessage);
+
+        if (!emailMessage && !passwordMessage && email && password) {
             alert('Formulir berhasil disubmit!');
             console.log({ email, password });
-            // Lakukan sesuatu dengan data
+
+            setEmail('');
+            setPassword('');
+            setEmailError('');
+            setPasswordError('');
         } else {
             alert('Mohon perbaiki kesalahan dalam formulir.');
         }
@@ -53,6 +64,7 @@ function ValidationForm() {
     return (
         <form onSubmit={handleSubmit}>
             <h2>Formulir dengan Validasi</h2>
+
             <div>
                 <label>
                     Email:
@@ -62,8 +74,14 @@ function ValidationForm() {
                         onChange={handleEmailChange}
                     />
                 </label>
-                {emailError && <p style={{ color: 'red', fontSize: '0.8em' }}>{emailError}</p>}
+
+                {emailError && (
+                    <p style={{ color: 'red', fontSize: '0.8em' }}>
+                        {emailError}
+                    </p>
+                )}
             </div>
+
             <div>
                 <label>
                     Password:
@@ -73,8 +91,14 @@ function ValidationForm() {
                         onChange={handlePasswordChange}
                     />
                 </label>
-                {passwordError && <p style={{ color: 'red', fontSize: '0.8em' }}>{passwordError}</p>}
+
+                {passwordError && (
+                    <p style={{ color: 'red', fontSize: '0.8em' }}>
+                        {passwordError}
+                    </p>
+                )}
             </div>
+
             <button type="submit">Login</button>
         </form>
     );
