@@ -1,13 +1,13 @@
-import { useState } from 'react';
+import { useState, type ChangeEvent, } from 'react';
 
 function NameForm() {
     const [name, setName] = useState('');
 
-    const handleChange = (event) => {
+    const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
         setName(event.target.value); // Memperbarui state setiap kali input berubah
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = (event: { preventDefault: () => void; }) => {
         event.preventDefault(); // Mencegah refresh halaman
         alert('Nama yang disubmit: ' + name);
         setName(''); // Mengosongkan input setelah submit

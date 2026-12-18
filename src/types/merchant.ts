@@ -1,4 +1,3 @@
-
 export type MerchantTier = 'reguler' | 'unggulan' | 'verified';
 
 export interface Merchant {
@@ -20,3 +19,22 @@ export interface MerchantFormValues {
     promo_text: string;
     agree: boolean;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

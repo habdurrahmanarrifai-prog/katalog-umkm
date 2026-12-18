@@ -1,29 +1,7 @@
 
-import { useState } from 'react';
-
-import { merchants as initialMerchants } from './data/merchants';
-import type { Merchant } from './types/merchant';
-
-import MerchantForm from './components/MerchantForm';
-import MerchantList from './components/MerchantList';
+import MerchantsPage from './pages/MerchantsPage';
 
 function App() {
-  const [merchants, setMerchants] = useState<Merchant[]>(
-    initialMerchants
-  );
-
-  const handleAddMerchant = (
-    newMerchant: Omit<Merchant, 'id'>
-  ) => {
-    setMerchants((prev) => [
-      ...prev,
-      {
-        ...newMerchant,
-        id: Date.now(),
-      },
-    ]);
-  };
-
   return (
     <main className="app-container">
       <header className="page-header">
@@ -34,9 +12,7 @@ function App() {
         </p>
       </header>
 
-      <MerchantForm onSubmitMerchant={handleAddMerchant} />
-
-      <MerchantList merchants={merchants} />
+      <MerchantsPage />
     </main>
   );
 }

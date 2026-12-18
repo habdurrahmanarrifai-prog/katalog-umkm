@@ -1,23 +1,43 @@
-import { useRef } from 'react';
+
+import { useRef, type FormEvent } from 'react';
 
 function UncontrolledNameForm() {
-    const nameInputRef = useRef(null); // Membuat ref
+    // Membuat ref untuk input
+    const nameInputRef = useRef<HTMLInputElement>(null);
 
-    const handleSubmit = (event) => {
+    // Fungsi ketika form dikirim
+    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        // Mengakses nilai input melalui ref
-        alert('Nama yang disubmit (Uncontrolled): ' + nameInputRef.current.value);
-        nameInputRef.current.value = ''; // Mengosongkan input secara manual
+
+        // Memeriksa apakah input tersedia
+        const input = nameInputRef.current;
+
+        if (!input) return;
+
+        // Mengambil nilai input
+        alert('Nama yang disubmit: ' + input.value);
+
+        // Mengosongkan input
+        input.value = '';
     };
 
     return (
         <form onSubmit={handleSubmit}>
             <h2>Uncontrolled Component</h2>
+
             <label>
                 Nama:
-                <input type="text" ref={nameInputRef} defaultValue="John Doe" /> {/* Menggunakan ref */}
+                <input
+                    type="text"
+                    ref={nameInputRef}
+                    defaultValue="John Doe"
+                    placeholder="Masukkan nama"
+                />
             </label>
-            <button type="submit">Submit</button>
+
+            <button type="submit">
+                Kirim
+            </button>
         </form>
     );
 }

@@ -8,17 +8,20 @@ interface MerchantCardProps {
 }
 
 function MerchantCard({ merchant }: MerchantCardProps) {
-    const tierLabel = {
+    const tierLabel: Record<Merchant[`tier`], string> = {
         verified: 'Verified',
         unggulan: 'Unggulan',
         reguler: 'Reguler',
     };
 
-    const tierVariant = {
+    const tierVariant: Record<
+        Merchant['tier'],
+        'success' | 'warning' | 'danger' | 'neutral'
+    > = {
         verified: 'success',
         unggulan: 'warning',
         reguler: 'neutral',
-    } as const;
+    };
 
     return (
         <article
@@ -42,7 +45,7 @@ function MerchantCard({ merchant }: MerchantCardProps) {
                     variant={tierVariant[merchant.tier]}
                 />
 
-                <p>⭐ {merchant.rating.toFixed(1)}</p>
+                <p className="merchant-rating">⭐ {merchant.rating.toFixed(1)}</p>
             </div>
 
             <p className="merchant-order">

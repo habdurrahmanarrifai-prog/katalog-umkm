@@ -4,7 +4,7 @@ function RegistrationForm() {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
 
-    const handleSubmit = (event) => {
+    const handleSubmit = (event: { preventDefault: () => void; }) => {
         event.preventDefault(); // Mencegah refresh halaman
         console.log('Username:', username);
         console.log('Password:', password);
