@@ -1,23 +1,20 @@
+// src/api/http.ts
+import { API_URL } from '../config'
+import { ApiError } from '../errors/ApiError'
 
-const API_BASE_URL = 'http://localhost:3001';
+export async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
+    const response = await fetch(`${API_URL}${path}`, init)
 
-export async function fetchJson<T>(
-    path: string,
-    options: RequestInit = {}
-): Promise<T> {
-    const response = await fetch(`${API_BASE_URL}${path}`, {
-        ...options,
-        headers: {
-            'Content-Type': 'application/json',
-            ...options.headers,
-        },
-    });
-
+    // 1. Jika gagal, lemparkan ApiError dengan membawa nomor status HTTP
     if (!response.ok) {
-        throw new Error(
-            `Gagal mengambil data. Status: ${response.status}`
-        );
+        throw new ApiError(response.status, `Permintaan gagal dengan kode status ${response.status}`)
     }
 
-    return (await response.json()) as T;
+    // 2. Tangani DELETE: status 204 No Content tidak memiliki isi data JSON
+    if (response.status === 204) {
+        return undefined as T
+    }
+
+    // 3. Untuk status 200/201, baca isi data JSON seperti biasa
+    return (await response.json()) as T
 }

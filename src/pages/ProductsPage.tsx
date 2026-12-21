@@ -1,94 +1,48 @@
-import { useEffect, useState } from 'react';
-import { deleteProduct, getProducts, updateProduct } from '../api/products';
-import type { UpdateProductInput } from '../api/products';
-import ProductList from '../components/ProductList';
-import type { Product } from '../types/product';
+// src/components/ProductCard.tsx
+import type { Product } from "../types/product";
+import { formatRupiah } from "../utils/format";
 
-function ProductsPage() {
-    const [products, setProducts] = useState<Product[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [errorMessage, setErrorMessage] = useState('');
+interface ProductCardProps {
+    product: Product;
+    onDelete: (id: number) => Promise<void>;
+}
 
-    useEffect(() => {
-        let ignore = false;
+export default function ProductCard({ product, onDelete }: ProductCardProps) {
+    const isOutOfStock = product.stock === 0;
 
-        async function loadProducts() {
-            try {
-                setIsLoading(true);
-                setErrorMessage('');
-
-                const data = await getProducts();
-
-                if (!ignore) {
-                    setProducts(data);
-                }
-            } catch (error: unknown) {
-                if (!ignore) {
-                    const message =
-                        error instanceof Error
-                            ? error.message
-                            : 'Terjadi kesalahan saat mengambil data produk.';
-                    setErrorMessage(message);
-                }
-            } finally {
-                if (!ignore) {
-                    setIsLoading(false);
-                }
-            }
-        }
-
-        loadProducts();
-
-        return () => {
-            ignore = true;
-        };
-    }, []);
-
-    async function handleDeleteProduct(id: number) {
-        try {
-            // 1. Panggil server untuk menghapus di database json-server
-            await deleteProduct(id);
-            // 2. Buang produk dari daftar state lokal
-            setProducts((current) => current.filter((product) => product.id !== id));
-        } catch (error) {
-            alert(error instanceof Error ? error.message : 'Gagal menghapus produk');
-        }
-    }
-
-    async function handleSaveProduct(id: number, input: UpdateProductInput) {
-        // 1. Kirim perubahan PATCH ke server
-        const updatedProduct = await updateProduct(id, input);
-
-        // 2. Perbarui state lokal menggunakan jurus .map()
-        setProducts((current) =>
-            current.map((product) => (product.id === id ? updatedProduct : product)),
+    async function handleDeleteClick() {
+        const isConfirmed = window.confirm(
+            `Apakah Anda yakin ingin menghapus "${product.name}"?`,
         );
-    }
 
-    if (isLoading) {
-        return <p className="loading-state">Sedang memuat data produk...</p>;
-    }
-
-    if (errorMessage) {
-        return (
-            <p role="alert" className="error-state">
-                Gagal memuat produk: {errorMessage}
-            </p>
-        );
+        if (isConfirmed) {
+            await onDelete(product.id);
+        }
     }
 
     return (
-        <section className="products-section">
-            <p className="products-summary">
-                Menampilkan {products.length} produk dari server
+        <article className="product-card">
+            <div className="product-card-header">
+                <h3>{product.name}</h3>
+                {product.status === "draft" && <span className="badge">Draft</span>}
+            </div>
+
+            <p className="product-description">{product.description}</p>
+
+            <p className="product-price">{formatRupiah(product.price)}</p>
+
+            <p className={isOutOfStock ? "stock-warning" : ""}>
+                {isOutOfStock ? "Stok habis" : `Stok: ${product.stock}`}
             </p>
-            <ProductList
-                products={products}
-                onDelete={handleDeleteProduct}
-                onSave={handleSaveProduct}
-            />
-        </section>
+
+            <footer className="product-footer">
+                <span>UMKM: {product.merchant_name}</span>
+                <span className="product-sku">{product.sku}</span>
+            </footer>
+
+            <button type="button" onClick={handleDeleteClick}>
+                Hapus
+            </button>
+        </article>
     );
 }
-
-export default ProductsPage;

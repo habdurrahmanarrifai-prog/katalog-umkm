@@ -242,7 +242,9 @@ function MerchantForm({ onSubmitMerchant }: MerchantFormProps) {
 
             <div className="merchant-preview">
                 <h3>Pratinjau Kartu Mitra</h3>
-                <MerchantCard merchant={previewMerchant} />
+                <MerchantCard merchant={previewMerchant} isFavorite={false} onToggleFavorite={function (_merchantId: number): void {
+                    throw new Error('Function not implemented.');
+                }} />
             </div>
         </section>
     );

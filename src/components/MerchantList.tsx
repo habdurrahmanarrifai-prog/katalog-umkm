@@ -30,7 +30,7 @@ function MerchantList({ merchants }: MerchantListProps) {
                 {merchants.map((merchant) => (
                     <MerchantCard
                         key={merchant.id}
-                        merchant={merchant} isFavorite={false} onToggleFavorite={function (merchantId: number): void {
+                        merchant={merchant} isFavorite={false} onToggleFavorite={function (_merchantId: number): void {
                             throw new Error('Function not implemented.');
                         }} />
                 ))}

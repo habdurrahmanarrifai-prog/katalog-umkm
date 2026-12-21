@@ -1,88 +1,48 @@
-import { useState } from 'react'
-import type { UpdateProductInput } from '../api/products'
-import type { Product } from '../types/product'
-import ProductEditForm from './ProductEditForm'
+// src/components/ProductCard.tsx
+import type { Product } from "../types/product";
+import { formatRupiah } from "../utils/format";
 
 interface ProductCardProps {
-    product: Product
-    onDelete?: (id: number) => Promise<void>
-    onSave?: (id: number, input: UpdateProductInput) => Promise<void>
+    product: Product;
+    onDelete: (id: number) => Promise<void>;
 }
 
-function ProductCard({ product, onDelete, onSave }: ProductCardProps) {
-    const [isEditing, setIsEditing] = useState(false)
-    // Tentukan apakah produk kehabisan stok (true jika stock === 0)
-    const isOutOfStock = product.stock === 0
+export default function ProductCard({ product, onDelete }: ProductCardProps) {
+    const isOutOfStock = product.stock === 0;
 
     async function handleDeleteClick() {
-        if (!onDelete) return
         const isConfirmed = window.confirm(
             `Apakah Anda yakin ingin menghapus "${product.name}"?`,
-        )
-        if (isConfirmed) {
-            await onDelete(product.id)
-        }
-    }
+        );
 
-    if (isEditing && onSave) {
-        return (
-            <article className="product-card">
-                <ProductEditForm
-                    product={product}
-                    onSave={async (input) => {
-                        await onSave(product.id, input)
-                        setIsEditing(false)
-                    }}
-                    onCancel={() => setIsEditing(false)}
-                />
-            </article>
-        )
+        if (isConfirmed) {
+            await onDelete(product.id);
+        }
     }
 
     return (
         <article className="product-card">
-            <h3>{product.name}</h3>
+            <div className="product-card-header">
+                <h3>{product.name}</h3>
+                {product.status === "draft" && <span className="badge">Draft</span>}
+            </div>
 
-            {/* Tampilkan badge draft HANYA jika status produk bernilai 'draft' */}
-            {product.status === 'draft' && <span className="badge">Draft</span>}
+            <p className="product-description">{product.description}</p>
 
-            <p>{product.description}</p>
+            <p className="product-price">{formatRupiah(product.price)}</p>
 
-            <p>
-                <strong>Rp {product.price.toLocaleString('id-ID')}</strong>
+            <p className={isOutOfStock ? "stock-warning" : ""}>
+                {isOutOfStock ? "Stok habis" : `Stok: ${product.stock}`}
             </p>
 
-            {/* Jika isOutOfStock bernilai true, tampilkan 'Stok habis', selain itu `Stok: ${product.stock}` */}
-            <p>{isOutOfStock ? 'Stok habis' : `Stok: ${product.stock}`}</p>
+            <footer className="product-footer">
+                <span>UMKM: {product.merchant_name}</span>
+                <span className="product-sku">{product.sku}</span>
+            </footer>
 
-            <p>
-                <small>UMKM: {product.merchant_name}</small>
-            </p>
-
-            {(onSave || onDelete) && (
-                <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
-                    {onSave && (
-                        <button
-                            type="button"
-                            className="btn-edit"
-                            onClick={() => setIsEditing(true)}
-                        >
-                            Edit
-                        </button>
-                    )}
-                    {onDelete && (
-                        <button
-                            type="button"
-                            className="btn-delete"
-                            onClick={handleDeleteClick}
-                        >
-                            Hapus
-                        </button>
-                    )}
-                </div>
-            )}
+            <button type="button" onClick={handleDeleteClick}>
+                Hapus
+            </button>
         </article>
-    )
+    );
 }
-
-export default ProductCard
