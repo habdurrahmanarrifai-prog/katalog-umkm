@@ -8,12 +8,26 @@ function MerchantsPage() {
     const [merchants, setMerchants] = useState<Merchant[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [errorMessage, setErrorMessage] = useState('');
+
+    // State filter status
     const [statusFilter, setStatusFilter] = useState<
         'semua' | 'buka' | 'tutup'
     >('semua');
 
+    // Menghitung hasil filter saat render
+    const filteredMerchants = merchants.filter((merchant) => {
+        if (statusFilter === 'buka') {
+            return merchant.is_open;
+        }
 
+        if (statusFilter === 'tutup') {
+            return !merchant.is_open;
+        }
 
+        return true;
+    });
+
+    // Mengambil data dari server
     useEffect(() => {
         let ignore = false;
 
@@ -50,10 +64,12 @@ function MerchantsPage() {
         };
     }, []);
 
+    // Kondisi loading
     if (isLoading) {
         return <p>Sedang memuat data mitra...</p>;
     }
 
+    // Kondisi error
     if (errorMessage) {
         return (
             <p role="alert">
@@ -62,45 +78,56 @@ function MerchantsPage() {
         );
     }
 
-
-    const filteredMerchants = merchants.filter((merchant) => {
-        if (statusFilter === 'buka') return merchant.is_open;
-        if (statusFilter === 'tutup') return !merchant.is_open;
-        return true;
-    });
-
+    // Tampilan utama dan tombol filter
     return (
         <>
             <div className="filter-container">
                 <button
-                    className={`filter-button ${statusFilter === 'semua' ? 'active' : ''
-                        }`}
+                    type="button"
+                    className={
+                        statusFilter === 'semua'
+                            ? 'filter-button active'
+                            : 'filter-button'
+                    }
                     onClick={() => setStatusFilter('semua')}
                 >
                     Semua
                 </button>
 
                 <button
-                    className={`filter-button ${statusFilter === 'buka' ? 'active' : ''
-                        }`}
+                    type="button"
+                    className={
+                        statusFilter === 'buka'
+                            ? 'filter-button active'
+                            : 'filter-button'
+                    }
                     onClick={() => setStatusFilter('buka')}
                 >
                     Buka
                 </button>
 
                 <button
-                    className={`filter-button ${statusFilter === 'tutup' ? 'active' : ''
-                        }`}
+                    type="button"
+                    className={
+                        statusFilter === 'tutup'
+                            ? 'filter-button active'
+                            : 'filter-button'
+                    }
                     onClick={() => setStatusFilter('tutup')}
                 >
                     Tutup
                 </button>
             </div>
 
-            <MerchantList merchants={filteredMerchants} />
+            {filteredMerchants.length === 0 ? (
+                <p className="empty-state">
+                    Tidak ada mitra yang sesuai dengan filter.
+                </p>
+            ) : (
+                <MerchantList merchants={filteredMerchants} />
+            )}
         </>
     );
-
 }
 
 export default MerchantsPage;

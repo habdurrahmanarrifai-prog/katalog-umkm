@@ -14,3 +14,5 @@ export interface Product {
 
 export type CreateProductInput = Omit<Product, "id" | "created_at">;
 
+
+
