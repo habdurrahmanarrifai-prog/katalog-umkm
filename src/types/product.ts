@@ -1,6 +1,9 @@
+import type { ReactNode } from "react";
+
 export type ProductStatus = "active" | "draft";
 
 export interface Product {
+    sku: ReactNode;
     id: number;
     name: string;
     description: string;

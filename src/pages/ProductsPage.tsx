@@ -1,48 +1,99 @@
-// src/components/ProductCard.tsx
-import type { Product } from "../types/product";
-import { formatRupiah } from "../utils/format";
+// src/pages/ProductsPage.tsx
+import { useEffect, useState } from "react";
+import type {
+    CreateProductInput,
+    Product,
+    UpdateProductInput,
+} from "../types/product";
+import {
+    getProducts,
+    createProduct,
+    deleteProduct,
+    updateProduct,
+} from "../api/product";
+import ProductList from "../components/ProductList";
+import ProductForm from "../components/ProductForm";
 
-interface ProductCardProps {
-    product: Product;
-    onDelete: (id: number) => Promise<void>;
-}
+export default function ProductsPage() {
+    const [products, setProducts] = useState<Product[]>([]);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-export default function ProductCard({ product, onDelete }: ProductCardProps) {
-    const isOutOfStock = product.stock === 0;
+    useEffect(() => {
+        let ignore = false;
 
-    async function handleDeleteClick() {
-        const isConfirmed = window.confirm(
-            `Apakah Anda yakin ingin menghapus "${product.name}"?`,
-        );
+        async function loadData() {
+            try {
+                const data = await getProducts();
 
-        if (isConfirmed) {
-            await onDelete(product.id);
+                if (!ignore) {
+                    setProducts(data);
+                }
+            } catch (error) {
+                if (!ignore) {
+                    setErrorMessage(
+                        error instanceof Error
+                            ? error.message
+                            : "Terjadi kesalahan jaringan",
+                    );
+                }
+            } finally {
+                if (!ignore) {
+                    setIsLoading(false);
+                }
+            }
+        }
+
+        loadData();
+
+        return () => {
+            ignore = true;
+        };
+    }, []);
+
+    async function handleCreateProduct(input: CreateProductInput) {
+        const newProduct = await createProduct(input);
+
+        setProducts((currentProduct) => [...currentProduct, newProduct]);
+    }
+
+    async function handleDeleteProduct(id: number) {
+        try {
+            await deleteProduct(id);
+            setProducts((current) => current.filter((p) => p.id !== id));
+        } catch (error) {
+            alert(error instanceof Error ? error.message : "Gagal menghapus produk");
         }
     }
 
-    return (
-        <article className="product-card">
-            <div className="product-card-header">
-                <h3>{product.name}</h3>
-                {product.status === "draft" && <span className="badge">Draft</span>}
-            </div>
+    async function handleSaveProduct(id: number, input: UpdateProductInput) {
+        const updatedProduct = await updateProduct(id, input);
 
-            <p className="product-description">{product.description}</p>
+        setProducts((c) => c.map((p) => (p.id === id ? updatedProduct : p)));
+    }
 
-            <p className="product-price">{formatRupiah(product.price)}</p>
+    if (isLoading)
+        return <p className="loading-state">Sedang memuat data katalog UMKM...</p>;
 
-            <p className={isOutOfStock ? "stock-warning" : ""}>
-                {isOutOfStock ? "Stok habis" : `Stok: ${product.stock}`}
+    if (errorMessage !== null)
+        return (
+            <p role="alert" className="error-state">
+                Gagal memuat produk: {errorMessage}
             </p>
+        );
 
-            <footer className="product-footer">
-                <span>UMKM: {product.merchant_name}</span>
-                <span className="product-sku">{product.sku}</span>
-            </footer>
-
-            <button type="button" onClick={handleDeleteClick}>
-                Hapus
-            </button>
-        </article>
+    return (
+        <section>
+            <ProductForm onSubmit={handleCreateProduct} />
+            <hr className="section-divider" />
+            <p className="products-summary">
+                Menampilkan {products.length} produk dari server
+            </p>
+            <ProductList
+                products={products}
+                onDelete={handleDeleteProduct}
+                onSave={handleSaveProduct}
+            />
+        </section>
     );
 }
