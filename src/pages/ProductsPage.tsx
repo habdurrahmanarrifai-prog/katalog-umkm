@@ -1,18 +1,13 @@
 // src/pages/ProductsPage.tsx
 import { useEffect, useState } from "react";
-import type {
-    CreateProductInput,
-    Product,
-    UpdateProductInput,
-} from "../types/product";
+import type { Product } from "../types/product";
 import {
     getProducts,
-    createProduct,
     deleteProduct,
     updateProduct,
-} from "../api/product";
+    type UpdateProductInput,
+} from "../api/products";
 import ProductList from "../components/ProductList";
-import ProductForm from "../components/ProductForm";
 
 export default function ProductsPage() {
     const [products, setProducts] = useState<Product[]>([]);
@@ -51,12 +46,6 @@ export default function ProductsPage() {
         };
     }, []);
 
-    async function handleCreateProduct(input: CreateProductInput) {
-        const newProduct = await createProduct(input);
-
-        setProducts((currentProduct) => [...currentProduct, newProduct]);
-    }
-
     async function handleDeleteProduct(id: number) {
         try {
             await deleteProduct(id);
@@ -84,8 +73,6 @@ export default function ProductsPage() {
 
     return (
         <section>
-            <ProductForm onSubmit={handleCreateProduct} />
-            <hr className="section-divider" />
             <p className="products-summary">
                 Menampilkan {products.length} produk dari server
             </p>
