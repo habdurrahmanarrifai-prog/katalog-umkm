@@ -1,6 +1,5 @@
 
-import { merchants } from './data/merchants';
-import MerchantList from './components/MerchantList';
+import MerchantsPage from './pages/MerchantsPage';
 
 function App() {
   return (
@@ -13,12 +12,9 @@ function App() {
         </p>
       </header>
 
-      <MerchantList merchants={merchants} />
+      <MerchantsPage />
     </main>
   );
 }
 
 export default App;
-
-
-
