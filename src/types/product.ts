@@ -1,6 +1,9 @@
+import type { ReactNode } from "react";
+
 export type ProductStatus = "active" | "draft";
 
 export interface Product {
+    sku: ReactNode;
     id: number;
     name: string;
     description: string;
@@ -11,4 +14,8 @@ export interface Product {
     category_id: number;
     created_at: string;
 }
+
+export type CreateProductInput = Omit<Product, "id" | "created_at">;
+
+
 

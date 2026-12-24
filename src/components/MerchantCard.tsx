@@ -5,20 +5,29 @@ import StatusBadge from './StatusBadge';
 
 interface MerchantCardProps {
     merchant: Merchant;
+    isFavorite: boolean;
+    onToggleFavorite: (merchantId: number) => void;
 }
 
-function MerchantCard({ merchant }: MerchantCardProps) {
-    const tierLabel = {
+function MerchantCard({
+    merchant,
+    isFavorite,
+    onToggleFavorite,
+}: MerchantCardProps) {
+    const tierLabel: Record<Merchant['tier'], string> = {
         verified: 'Verified',
         unggulan: 'Unggulan',
         reguler: 'Reguler',
     };
 
-    const tierVariant = {
+    const tierVariant: Record<
+        Merchant['tier'],
+        'success' | 'warning' | 'danger' | 'neutral'
+    > = {
         verified: 'success',
         unggulan: 'warning',
         reguler: 'neutral',
-    } as const;
+    };
 
     return (
         <article
@@ -28,10 +37,27 @@ function MerchantCard({ merchant }: MerchantCardProps) {
             <div className="merchant-header">
                 <h3>{merchant.name}</h3>
 
-                <StatusBadge
-                    label={merchant.is_open ? 'Buka' : 'Tutup'}
-                    variant={merchant.is_open ? 'success' : 'danger'}
-                />
+                <div className="merchant-actions">
+                    <button
+                        type="button"
+                        className={`favorite-button ${isFavorite ? 'active' : ''
+                            }`}
+                        aria-label={
+                            isFavorite
+                                ? `Hapus ${merchant.name} dari favorit`
+                                : `Tambahkan ${merchant.name} ke favorit`
+                        }
+                        aria-pressed={isFavorite}
+                        onClick={() => onToggleFavorite(merchant.id)}
+                    >
+                        {isFavorite ? '♥' : '♡'}
+                    </button>
+
+                    <StatusBadge
+                        label={merchant.is_open ? 'Buka' : 'Tutup'}
+                        variant={merchant.is_open ? 'success' : 'danger'}
+                    />
+                </div>
             </div>
 
             <p className="merchant-city">📍 {merchant.city}</p>
@@ -42,7 +68,9 @@ function MerchantCard({ merchant }: MerchantCardProps) {
                     variant={tierVariant[merchant.tier]}
                 />
 
-                <p>⭐ {merchant.rating.toFixed(1)}</p>
+                <p className="merchant-rating">
+                    ⭐ {merchant.rating.toFixed(1)}
+                </p>
             </div>
 
             <p className="merchant-order">

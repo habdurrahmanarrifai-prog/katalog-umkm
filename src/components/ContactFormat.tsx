@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+
+import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
 
 function ContactForm() {
     const [formData, setFormData] = useState({
@@ -7,23 +9,33 @@ function ContactForm() {
         email: ''
     });
 
-    const handleChange = (e) => {
+    // Mengatur perubahan input
+    const handleChange = (
+        e: ChangeEvent<HTMLInputElement>
+    ) => {
         const { name, value } = e.target;
-        setFormData(prevFormData => ({
-            ...prevFormData, // Salin semua properti yang ada
-            [name]: value     // Timpa properti yang berubah
-        }));
+
+        setFormData({
+            ...formData,
+            [name]: value
+        });
     };
 
-    const handleSubmit = (e) => {
+    // Mengatur pengiriman formulir
+    const handleSubmit = (
+        e: FormEvent<HTMLFormElement>
+    ) => {
         e.preventDefault();
-        console.log('Data yang disubmit:', formData);
-        alert(`Terima kasih, ${formData.firstName}! Data Anda telah disubmit.`);
+
+        alert('Formulir berhasil dikirim!');
+
+        console.log('Data Kontak:', formData);
     };
 
     return (
         <form onSubmit={handleSubmit}>
             <h2>Formulir Kontak</h2>
+
             <div>
                 <label>Nama Depan:</label>
                 <input
@@ -33,6 +45,7 @@ function ContactForm() {
                     onChange={handleChange}
                 />
             </div>
+
             <div>
                 <label>Nama Belakang:</label>
                 <input
@@ -42,6 +55,7 @@ function ContactForm() {
                     onChange={handleChange}
                 />
             </div>
+
             <div>
                 <label>Email:</label>
                 <input
@@ -51,8 +65,12 @@ function ContactForm() {
                     onChange={handleChange}
                 />
             </div>
+
             <button type="submit">Submit</button>
-            <p>Current Data: {JSON.stringify(formData)}</p>
+
+            <p>
+                Current Data: {JSON.stringify(formData)}
+            </p>
         </form>
     );
 }

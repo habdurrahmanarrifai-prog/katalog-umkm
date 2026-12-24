@@ -84,5 +84,66 @@
             "merchant_name": "Tani Makmur",
             "created_at": "2026-03-05T08:15:00Z"
         }
+    ],
+    "merchants": [
+        {
+            "id": 1,
+            "name": "Warung Berkah",
+            "city": "Magelang",
+            "tier": "verified",
+            "rating": 4.8,
+            "is_open": true,
+            "min_order": 50000,
+            "promo_text": "Diskon 10% untuk pelanggan baru"
+        },
+        {
+            "id": 2,
+            "name": "Toko Sembako Makmur",
+            "city": "Yogyakarta",
+            "tier": "unggulan",
+            "rating": 4.7,
+            "is_open": true,
+            "min_order": 0,
+            "promo_text": "Gratis ongkir"
+        },
+        {
+            "id": 3,
+            "name": "Dapur Bu Siti",
+            "city": "Semarang",
+            "tier": "reguler",
+            "rating": 3.8,
+            "is_open": false,
+            "min_order": 25000
+        },
+        {
+            "id": 4,
+            "name": "Kedai Kopi Nusantara",
+            "city": "Yogyakarta",
+            "tier": "verified",
+            "rating": 4.9,
+            "is_open": true,
+            "min_order": 30000,
+            "promo_text": "Beli 2 gratis 1"
+        },
+        {
+            "id": 5,
+            "name": "Toko Roti Manis",
+            "city": "Solo",
+            "tier": "unggulan",
+            "rating": 4.5,
+            "is_open": true,
+            "min_order": 20000,
+            "promo_text": "Promo akhir pekan"
+        },
+        {
+            "id": 6,
+            "name": "Kerajinan Jogja",
+            "city": "Yogyakarta",
+            "tier": "reguler",
+            "rating": 4.2,
+            "is_open": true,
+            "min_order": 15000,
+            "promo_text": "Harga khusus reseller"
+        }
     ]
 }
